@@ -55,7 +55,16 @@ def mexico(ano):
     return tuple(sorted(dias))
 
 
-PAISES = {"CO": festivos, "MX": mexico}
+PERU = ((1, 1), (5, 1), (6, 7), (6, 29), (7, 23), (7, 28), (7, 29), (8, 6), (8, 30), (10, 8), (11, 1), (12, 8), (12, 9), (12, 25))
+
+
+@lru_cache(maxsize=64)
+def peru(ano):
+    """Decreto Legislativo 713 y las leyes que le sumaron el 7 de junio, el 23 de julio, el 6 de agosto y el 9 de diciembre."""
+    return tuple(sorted({*(date(ano, m, d) for m, d in PERU), *(pascua(ano) + timedelta(days=n) for n in (-3, -2))}))
+
+
+PAISES = {"CO": festivos, "MX": mexico, "PE": peru}
 
 
 def es_festivo_en(pais):

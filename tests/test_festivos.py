@@ -2,7 +2,7 @@ import unittest
 from datetime import date
 
 from relevo import Horario
-from relevo.festivos import es_festivo, es_festivo_en, festivos, mexico, pascua
+from relevo.festivos import es_festivo, es_festivo_en, festivos, mexico, pascua, peru
 
 
 class Festivos(unittest.TestCase):
@@ -58,3 +58,7 @@ class OtrosPaises(unittest.TestCase):
         h = Horario("lun-vie 9:00-18:00", zona="America/Mexico_City", festivos=es_festivo_en("MX"))
         viernes = datetime(2027, 1, 29, 19, tzinfo=h._z).timestamp()
         self.assertEqual(datetime.fromtimestamp(h.siguiente(viernes), h._z).strftime("%m-%d %H"), "02-02 09")
+
+    def test_peru(self):
+        self.assertEqual(_mes_dia(peru(2026)), "01-01 04-02 04-03 05-01 06-07 06-29 07-23 07-28 07-29 08-06 08-30 10-08 11-01 12-08 12-09 12-25")
+        self.assertEqual(_mes_dia(d for d in peru(2027) if d.month in (3, 4)), "03-25 03-26")
