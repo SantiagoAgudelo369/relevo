@@ -7,8 +7,13 @@ from relevo.festivos import es_festivo, festivos, pascua
 
 class Festivos(unittest.TestCase):
     def test_2026_completo(self):
-        esperados = ("01-01 01-12 03-23 04-02 04-03 05-01 05-18 06-08 06-15 06-29 07-20 08-07 08-17 10-12 11-02 11-16 12-08 12-25").split()
+        esperados = ("01-01 01-12 03-23 04-02 04-03 05-01 05-18 06-08 06-15 06-29 07-13 07-20 08-07 08-17 10-12 11-02 11-16 12-08 12-25").split()
         self.assertEqual([d.strftime("%m-%d") for d in festivos(2026)], esperados)
+
+    def test_el_de_chiquinquira_empieza_en_2026(self):
+        self.assertEqual([len(festivos(a)) for a in (2024, 2026, 2027)], [18, 19, 19])
+        self.assertTrue(es_festivo(date(2027, 7, 12)))  # el 9 cae viernes y corre al lunes
+        self.assertFalse(es_festivo(date(2025, 7, 14)))
 
     def test_pascua_en_anos_conocidos(self):
         for d in (date(2000, 4, 23), date(2008, 3, 23), date(2011, 4, 24), date(2024, 3, 31), date(2025, 4, 20), date(2027, 3, 28), date(2038, 4, 25)):
