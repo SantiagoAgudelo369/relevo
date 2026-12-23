@@ -1,5 +1,7 @@
 import os
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -105,15 +107,16 @@ class ElAlmacen(unittest.TestCase):
             a.cerrar()
 
     def test_varios_procesos_estrenan_la_base_a_la_vez(self):
+        codigo = ("import sys, time\nfrom relevo.almacen import Almacen\nprint('listo', flush=True)\nsys.stdin.readline()\n"
+                  "for ruta in sys.argv[1:]:\n    Almacen(ruta).resumen(0)")
+        raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         with tempfile.TemporaryDirectory() as d:
-            ruta, malos, abiertos = os.path.join(d, "x.db"), [], []
-
-            def abrir():
-                try:
-                    abiertos.append(Almacen(ruta))
-                except Exception as x:  # noqa: BLE001
-                    malos.append(x)
-            hilos = [threading.Thread(target=abrir) for _ in range(8)]
-            [h.start() for h in hilos], [h.join() for h in hilos]
-            [a.cerrar() for a in abiertos]
-            self.assertEqual(malos, [])
+            rutas = [os.path.join(d, f"{n}.db") for n in range(20)]
+            procesos = [subprocess.Popen([sys.executable, "-c", codigo, *rutas], cwd=raiz, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                         stderr=subprocess.PIPE, text=True) for _ in range(6)]
+            for p in procesos:
+                p.stdout.readline()  # espera a que todos hayan cargado, para que salgan juntos
+            for p in procesos:
+                p.stdin.write("ya\n")
+                p.stdin.flush()
+            self.assertEqual([p.communicate()[1] for p in procesos], [""] * 6)

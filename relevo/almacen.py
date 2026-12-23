@@ -6,10 +6,12 @@ Reglas que este módulo cuida:
 """
 import json
 import os
+import random
 import secrets
 import sqlite3
 import tempfile
 import threading
+import time
 from contextlib import contextmanager
 
 from .errores import NoExiste, PerdioElTurno
@@ -65,6 +67,20 @@ def de_json(t):
     return None if t is None else json.loads(t)
 
 
+def _a_wal(c, maximo=30.0):
+    """Pasar a WAL una base recién creada pide el archivo entero, y si otro proceso también la está estrenando
+    SQLite contesta «bloqueada» de una vez, sin gastar el busy_timeout. Por eso la espera se hace aquí."""
+    limite = time.monotonic() + maximo
+    while True:
+        try:
+            c.execute("PRAGMA journal_mode=WAL")
+            return
+        except sqlite3.OperationalError as x:
+            if "locked" not in str(x) or time.monotonic() > limite:
+                raise
+            time.sleep(random.uniform(0.001, 0.015))
+
+
 class Almacen:
     def __init__(self, ruta=None, seguro=False):
         self._temporal, self._sincronia = None, "FULL" if seguro else "NORMAL"
@@ -88,8 +104,10 @@ class Almacen:
         if c is None:
             c = sqlite3.connect(self.ruta, timeout=30, isolation_level=None, check_same_thread=False)
             c.row_factory = sqlite3.Row
-            for orden in ("busy_timeout=30000", "journal_mode=WAL", f"synchronous={self._sincronia}", "foreign_keys=ON"):
-                c.execute(f"PRAGMA {orden}")
+            c.execute("PRAGMA busy_timeout=30000")
+            _a_wal(c)
+            c.execute(f"PRAGMA synchronous={self._sincronia}")
+            c.execute("PRAGMA foreign_keys=ON")
         try:
             yield c
         finally:

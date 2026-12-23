@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.3.1 (23 de diciembre de 2026)
+
+- Varios procesos pueden estrenar la misma base en el mismo instante. Antes alguno podía morir con «database is locked».
+
 ## 0.3.0 (23 de diciembre de 2026)
 
 - `relevo repasar flujos.py` prueba el código nuevo contra las ejecuciones que están corriendo, sin ejecutar nada.
