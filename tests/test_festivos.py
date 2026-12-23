@@ -2,7 +2,7 @@ import unittest
 from datetime import date
 
 from relevo import Horario
-from relevo.festivos import es_festivo, festivos, pascua
+from relevo.festivos import es_festivo, es_festivo_en, festivos, mexico, pascua
 
 
 class Festivos(unittest.TestCase):
@@ -30,3 +30,31 @@ class Festivos(unittest.TestCase):
         from datetime import datetime
         viernes = datetime(2026, 1, 9, 19, tzinfo=h._z).timestamp()
         self.assertEqual(datetime.fromtimestamp(h.siguiente(viernes), h._z).strftime("%m-%d %H"), "01-13 08")  # el lunes 12 es Reyes
+
+
+def _mes_dia(fechas):
+    return " ".join(d.strftime("%m-%d") for d in fechas)
+
+
+class OtrosPaises(unittest.TestCase):
+    def test_mexico(self):
+        self.assertEqual(_mes_dia(mexico(2026)), "01-01 02-02 03-16 05-01 09-16 11-16 12-25")
+        self.assertEqual(_mes_dia(mexico(2027)), "01-01 02-01 03-15 05-01 09-16 11-15 12-25")
+
+    def test_mexico_cambia_de_gobierno_cada_seis_anos(self):
+        self.assertEqual([a for a in range(2018, 2043) if date(a, 10, 1) in mexico(a)], [2024, 2030, 2036, 2042])
+
+    def test_por_codigo_de_pais(self):
+        self.assertTrue(es_festivo_en("mx")(date(2027, 2, 1)))
+        self.assertFalse(es_festivo_en("MX")(date(2027, 7, 20)))
+        self.assertTrue(es_festivo_en("CO")(date(2027, 7, 20)))
+
+    def test_un_pais_que_no_esta_lo_dice(self):
+        with self.assertRaisesRegex(ValueError, "no tengo los festivos de 'XX'.*CO.*MX"):
+            es_festivo_en("XX")
+
+    def test_en_una_politica(self):
+        from datetime import datetime
+        h = Horario("lun-vie 9:00-18:00", zona="America/Mexico_City", festivos=es_festivo_en("MX"))
+        viernes = datetime(2027, 1, 29, 19, tzinfo=h._z).timestamp()
+        self.assertEqual(datetime.fromtimestamp(h.siguiente(viernes), h._z).strftime("%m-%d %H"), "02-02 09")
