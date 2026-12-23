@@ -33,13 +33,14 @@ relevo ver --estado fallida
 relevo ver 1a29fc51822ef2ad498
 relevo ver 1a29fc51822ef2ad498 --diagrama
 relevo fallas
+relevo repasar flujos.py
 relevo reintentar <id>
 relevo resolver <id> se-hizo --por Ana
 relevo respaldar copia.db
 relevo podar 90d
 ```
 
-`respaldar` copia en caliente, abre la copia y revisa que esté íntegra. `--diagrama` escribe la ejecución en Mermaid: se pega en GitHub, Notion u Obsidian y sale dibujada. La base se dice con `--base` o con `RELEVO_BASE`.
+`respaldar` copia en caliente, abre la copia y revisa que esté íntegra. `--diagrama` escribe la ejecución en Mermaid: se pega en GitHub, Notion u Obsidian y sale dibujada. `repasar` prueba el código nuevo contra lo que está corriendo ([cómo](guia.md#cambiar-un-flujo-que-ya-está-corriendo)). La base se dice con `--base` o con `RELEVO_BASE`.
 
 ## La API
 

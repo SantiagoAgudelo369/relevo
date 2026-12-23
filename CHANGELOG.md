@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.3.0 (23 de diciembre de 2026)
+
+- `relevo repasar flujos.py` prueba el código nuevo contra las ejecuciones que están corriendo, sin ejecutar nada.
+
 ## 0.2.0 (23 de diciembre de 2026)
 
 - Festivos de Colombia calculados para cualquier año (`relevo.festivos`).

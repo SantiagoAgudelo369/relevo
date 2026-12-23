@@ -504,7 +504,7 @@ class Contexto:
         p = self._previo(ruta, "paralelo", nombre)
         if not p:
             self._anotar(ruta, "paralelo", nombre, "corriendo", inicio=self._ahora())
-        sub = {n: Contexto(self._m, self._e, self._ficha, self._d, f"{ruta}.{n}.", raiz=self) for n in ramas}
+        sub = {n: type(self)(self._m, self._e, self._ficha, self._d, f"{ruta}.{n}.", raiz=self) for n in ramas}
 
         def correr(n):
             try:

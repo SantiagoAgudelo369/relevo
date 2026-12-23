@@ -42,6 +42,7 @@ What you get:
 - **An honest answer to "did it go out?"** A POST that dies without a response marks the step *in doubt* and asks a person. It is never repeated blindly.
 - **Policies.** Office hours, holidays, daily caps and rate limits, enforced by the engine.
 - **Dry run.** `ensayo=True` runs everything except steps marked as effects.
+- **Replay check before you deploy.** `relevo repasar flows.py` replays every run in flight against the new code, without executing a step, and exits with 1 if the change would break any.
 - **Dashboard, REST API, webhooks (HMAC and dedup), Prometheus metrics, CLI and MCP server**, all from the standard library.
 - **Connectors** for Kommo, HubSpot, GoHighLevel, WhatsApp Cloud API, Telegram and SMTP.
 

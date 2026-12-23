@@ -134,6 +134,25 @@ Dos caminos:
 - **Versión nueva.** `@motor.flujo("cobro", version=2)` y se deja la 1 en el código hasta que no quede ninguna viva. Cada ejecución termina con la suya.
 - **Parche.** `if ctx.parche("con encuesta"): ctx.paso("encuesta", ...)`. Da `True` en las que pasan por ahí por primera vez y `False` en las que ya habían pasado.
 
+Antes de publicar, pregunta si el cambio daña lo que está en marcha:
+
+```bash
+relevo repasar flujos.py
+```
+
+```
+1a29fc51822ef2ad498  pedido v1  cambió: en el punto 1 quedó guardado paso «cobrar» y ahora el código pide paso «avisar». [...]
+5000 repasadas, 5000 con problemas
+```
+
+Vuelve a pasar cada ejecución viva por el código nuevo con lo que quedó guardado. Ningún paso corre y la base no cambia. Sale con 1 si encuentra algo, así que sirve como última revisión antes de desplegar.
+
+- `--terminadas 200` suma las últimas 200 que ya acabaron.
+- `--contra copia.db` usa un respaldo, para revisar desde otro equipo.
+- `relevo.repaso.repasar(motor)` devuelve lo mismo dentro de una prueba.
+
+Lo que el flujo haga por fuera de un paso sí corre, igual que en cualquier pasada.
+
 ## Ensayo
 
 `Motor(..., ensayo=True)`, `relevo correr flujos.py --ensayo` o `motor.lanzar(..., ensayo=True)`. Los pasos con `efecto=True` no corren: queda guardado lo que habrían devuelto.

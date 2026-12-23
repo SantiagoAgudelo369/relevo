@@ -27,3 +27,10 @@ class LineaDeComandos(unittest.TestCase):
             self.assertIn("no hay un flujo", relevo("lanzar", "flujos.py", "nada")[1])
             self.assertIn("no hay una ejecución", relevo("ver", "zz")[1])
             self.assertNotIn("Traceback", relevo("lanzar", "flujos.py", "saludo", "{mal")[1])
+            relevo("lanzar", "flujos.py", "saludo", '"Eva"')
+            self.assertEqual(relevo("repasar", "flujos.py"), (0, "1 repasadas, 0 con problemas\n"))
+            with open(os.path.join(d, "otros.py"), "w", encoding="utf-8") as f:
+                f.write(f"from relevo import Motor\nmotor = Motor({base!r})\n")
+            self.assertIn("sin código", relevo("repasar", "otros.py")[1])
+            self.assertEqual(relevo("repasar", "otros.py")[0], 1)
+            self.assertIn("no existe la base", relevo("repasar", "flujos.py", "--contra", "nada.db")[1])

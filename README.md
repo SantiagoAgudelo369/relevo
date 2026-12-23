@@ -78,6 +78,7 @@ El propio motor se prueba así, con un flujo que usa todo. Otra prueba mata con 
 
 - [Motor](docs/guia.md): pasos, esperas, aprobaciones, ramas a la vez, flujos dentro de flujos, cron con zona horaria, versiones.
 - [Panel, API y línea de comandos](docs/operar.md): buscar, responder, reintentar, cancelar, métricas para Prometheus, copia en caliente.
+- [Revisión antes de publicar](docs/guia.md#cambiar-un-flujo-que-ya-está-corriendo): `relevo repasar` prueba el código nuevo contra todo lo que está en marcha, sin correr un paso.
 - [Conexiones](docs/conexiones.md): Kommo, HubSpot, GoHighLevel, WhatsApp Cloud, Telegram y correo.
 - [IA al final de la fila](docs/ia-y-examen.md): primero las reglas, después un modelo local o el tuyo, y un examen con casos reales antes de cada cambio.
 - [Servidor MCP](docs/operar.md#desde-un-asistente): un asistente puede ver todo y lanzar flujos en modo ensayo.
