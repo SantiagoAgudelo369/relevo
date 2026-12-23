@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relevo"
+version = "0.1.0"
+description = "Automatizaciones que duran días y retoman donde iban. Flujos durables en Python y SQLite, sin dependencias."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Jeremy Santiago Agudelo" }]
+keywords = ["workflow", "durable-execution", "automation", "sqlite", "saga", "automatizacion", "crm", "whatsapp"]
+classifiers = ["Programming Language :: Python :: 3", "Natural Language :: Spanish", "Topic :: Office/Business"]
+
+[project.urls]
+Homepage = "https://github.com/SantiagoAgudelo369/relevo"
+
+[project.scripts]
+relevo = "relevo.cli:main"
+
+[tool.setuptools]
+packages = ["relevo", "relevo.conectores"]
+
+[tool.setuptools.package-data]
+relevo = ["panel/*"]

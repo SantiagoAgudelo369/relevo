@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+*.parcial
+.venv/
+build/
+dist/
+*.egg-info/
+.DS_Store
