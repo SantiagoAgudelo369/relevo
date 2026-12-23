@@ -79,8 +79,9 @@ class Respuesta:
 
 
 class Motor:
-    def __init__(self, almacen=None, reloj=None, politicas=(), ensayo=False, al_fallar=None, ramas_a_la_vez=8, semilla=None):
-        self.almacen = almacen if isinstance(almacen, Almacen) else Almacen(almacen)
+    def __init__(self, almacen=None, reloj=None, politicas=(), ensayo=False, al_fallar=None, ramas_a_la_vez=8, semilla=None, seguro=False):
+        """`seguro` espera a que el disco confirme cada escritura. Más lento, y ni un apagón del equipo completo pierde un paso."""
+        self.almacen = almacen if isinstance(almacen, Almacen) else Almacen(almacen, seguro)
         self.reloj = reloj or Reloj()
         self.politicas = {p.nombre: p for p in politicas}
         self.ensayo = ensayo

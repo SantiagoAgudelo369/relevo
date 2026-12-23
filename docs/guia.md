@@ -137,3 +137,7 @@ Dos caminos:
 ## Ensayo
 
 `Motor(..., ensayo=True)`, `relevo correr flujos.py --ensayo` o `motor.lanzar(..., ensayo=True)`. Los pasos con `efecto=True` no corren: queda guardado lo que habrían devuelto.
+
+## Si mueves plata
+
+`Motor("negocio.db", seguro=True)` espera a que el disco confirme cada escritura. Es más lento, y ni un apagón del equipo completo pierde un paso guardado. Combínalo con `si_se_corta="parar"` en las transferencias.

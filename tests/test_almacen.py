@@ -98,6 +98,12 @@ class ElAlmacen(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "más nueva"):
                 Almacen(ruta)
 
+    def test_modo_seguro(self):
+        for seguro, nivel in ((False, 1), (True, 2)):
+            a = Almacen(seguro=seguro)
+            self.assertEqual(a.uno("PRAGMA synchronous")["synchronous"], nivel)
+            a.cerrar()
+
     def test_varios_procesos_estrenan_la_base_a_la_vez(self):
         with tempfile.TemporaryDirectory() as d:
             ruta, malos, abiertos = os.path.join(d, "x.db"), [], []

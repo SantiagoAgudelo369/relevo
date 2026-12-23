@@ -10,7 +10,7 @@ Las que costaría cambiar, con lo que se ganó y lo que se perdió en cada una.
 
 **Se gana.** Se instala copiando un archivo. El respaldo es otro archivo. Guardar el resultado y soltar el turno caben en la misma transacción.
 
-**Se pierde.** Un escritor a la vez y una sola máquina. Con `synchronous=NORMAL`, si se va la luz del equipo completo se puede perder la última fracción de segundo. Ese paso vuelve a correr como si se hubiera cortado, y uno con `si_se_corta="parar"` podría no enterarse. Quien mueva plata puede subirlo a `FULL`.
+**Se pierde.** Un escritor a la vez y una sola máquina. Con `synchronous=NORMAL`, si se va la luz del equipo completo se puede perder la última fracción de segundo. Ese paso vuelve a correr como si se hubiera cortado, y uno con `si_se_corta="parar"` podría no enterarse. Quien mueva plata usa `Motor(..., seguro=True)`, que espera a que el disco confirme cada escritura.
 
 **Cambiaría si** el trabajo no cupiera en un equipo. Por eso todo el SQL está en `almacen.py`.
 
