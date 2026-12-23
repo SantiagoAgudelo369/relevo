@@ -3,7 +3,7 @@
 ## Sin publicar
 
 - Festivos de Colombia: faltaba el del 9 de julio, que rige desde 2026 (Ley 2578).
-- Festivos de México y Perú, con `es_festivo_en("MX")`.
+- Festivos de México, Perú y Chile, con `es_festivo_en("MX")`.
 
 ## 0.3.1 (23 de diciembre de 2026)
 
