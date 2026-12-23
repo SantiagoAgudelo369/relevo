@@ -68,6 +68,18 @@ def _ver(a, alm):
         _tabla([{**f, "creada": iso(f["creada"], a.zona)[:16]} for f in filas], ("id", "flujo", "estado", "creada", "clave", "error"))
 
 
+def _repasar(a):
+    from .repaso import MALOS, repasar
+    if a.contra and not os.path.exists(a.contra):
+        raise SystemExit(f"no existe la base {a.contra}")
+    filas = repasar(cargar(a.archivo), Almacen(a.contra) if a.contra else None, a.terminadas)
+    malas = [f for f in filas if f["resultado"] in MALOS]
+    for f in malas:
+        print(f"{f['id']}  {f['flujo']} v{f['version']}  {f['resultado']}: {f['detalle']}")
+    print(f"{len(filas)} repasadas, {len(malas)} con problemas")
+    return 1 if malas else 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="relevo", description="Automatizaciones que retoman donde iban.")
     p.add_argument("--version", action="version", version=__version__)
@@ -84,6 +96,9 @@ def main(argv=None):
     c.add_argument("archivo")
     c = s.add_parser("ver", help="lista ejecuciones o muestra una")
     c.add_argument("id", nargs="?"), c.add_argument("--diagrama", action="store_true", help="la ejecución dibujada en Mermaid"), c.add_argument("--estado"), c.add_argument("--flujo"), c.add_argument("--texto"), c.add_argument("--limite", type=int, default=30)
+    c = s.add_parser("repasar", help="prueba el código nuevo contra las ejecuciones que ya existen, sin correr nada")
+    c.add_argument("archivo"), c.add_argument("--terminadas", type=int, default=0, metavar="N", help="incluye las últimas N que ya acabaron")
+    c.add_argument("--contra", metavar="BASE", help="otra base, por ejemplo un respaldo")
     s.add_parser("fallas", help="fallas abiertas, agrupadas")
     for orden, ayuda in (("reintentar", "vuelve a intentar desde el paso que falló"), ("cancelar", "cancela una ejecución")):
         s.add_parser(orden, help=ayuda).add_argument("id")
@@ -100,6 +115,8 @@ def main(argv=None):
         if a.orden == "mcp":
             from .mcp import servir
             return servir(cargar(a.archivo))
+        if a.orden == "repasar":
+            return _repasar(a)
         if a.orden == "lanzar":
             print(cargar(a.archivo).lanzar(a.flujo, json.loads(a.datos), clave=a.clave, ensayo=a.ensayo or None))
             return 0
