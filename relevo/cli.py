@@ -56,6 +56,9 @@ def _correr(a):
 def _ver(a, alm):
     if a.id:
         e = alm.ejecucion(a.id)
+        if a.diagrama:
+            from .diagrama import mermaid
+            return print(mermaid(e, list(alm.leer_diario(a.id).values()), a.zona))
         print(f"{e['flujo']} v{e['version']} · {e['estado']} · creada {iso(e['creada'], a.zona)}")
         if e["error"]:
             print(e["error"])
@@ -80,7 +83,7 @@ def main(argv=None):
     c = s.add_parser("mcp", help="servidor MCP por la entrada estándar")
     c.add_argument("archivo")
     c = s.add_parser("ver", help="lista ejecuciones o muestra una")
-    c.add_argument("id", nargs="?"), c.add_argument("--estado"), c.add_argument("--flujo"), c.add_argument("--texto"), c.add_argument("--limite", type=int, default=30)
+    c.add_argument("id", nargs="?"), c.add_argument("--diagrama", action="store_true", help="la ejecución dibujada en Mermaid"), c.add_argument("--estado"), c.add_argument("--flujo"), c.add_argument("--texto"), c.add_argument("--limite", type=int, default=30)
     s.add_parser("fallas", help="fallas abiertas, agrupadas")
     for orden, ayuda in (("reintentar", "vuelve a intentar desde el paso que falló"), ("cancelar", "cancela una ejecución")):
         s.add_parser(orden, help=ayuda).add_argument("id")
