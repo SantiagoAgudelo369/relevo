@@ -2,7 +2,7 @@ import unittest
 from datetime import date
 
 from relevo import Horario
-from relevo.festivos import es_festivo, es_festivo_en, festivos, mexico, pascua, peru
+from relevo.festivos import _solsticio_de_junio, chile, es_festivo, es_festivo_en, festivos, mexico, pascua, peru
 
 
 class Festivos(unittest.TestCase):
@@ -62,3 +62,16 @@ class OtrosPaises(unittest.TestCase):
     def test_peru(self):
         self.assertEqual(_mes_dia(peru(2026)), "01-01 04-02 04-03 05-01 06-07 06-29 07-23 07-28 07-29 08-06 08-30 10-08 11-01 12-08 12-09 12-25")
         self.assertEqual(_mes_dia(d for d in peru(2027) if d.month in (3, 4)), "03-25 03-26")
+
+    def test_chile(self):  # las dos listas publicadas en feriados.cl
+        self.assertEqual(_mes_dia(chile(2026)), "01-01 04-03 04-04 05-01 05-21 06-21 06-29 07-16 08-15 09-18 09-19 10-12 10-31 11-01 12-08 12-25")
+        self.assertEqual(_mes_dia(chile(2027)), "01-01 03-26 03-27 05-01 05-21 06-21 06-28 07-16 08-15 09-17 09-18 09-19 10-11 10-31 11-01 12-08 12-25")
+
+    def test_chile_los_que_dependen_del_dia_de_la_semana(self):
+        for f in ("2023-01-02", "2018-09-17", "2019-09-20", "2021-09-17", "2023-10-27", "2028-10-27", "2024-06-29", "2028-06-26", "2029-07-02"):
+            self.assertIn(date.fromisoformat(f), chile(int(f[:4])), f)
+        for f in ("2024-01-02", "2025-09-17", "2023-10-31", "2028-06-29"):
+            self.assertNotIn(date.fromisoformat(f), chile(int(f[:4])), f)
+
+    def test_el_solsticio_cambia_de_dia(self):
+        self.assertEqual([_solsticio_de_junio(a).day for a in range(2024, 2032)], [20, 20, 21, 21, 20, 20, 21, 21])
