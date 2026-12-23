@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relevo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23123f36' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f2b33d' d='M2 7h5v2H2zM9 7h5v2H9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+<header>
+  <strong>Relevo</strong>
+  <span id="base"></span>
+  <input id="buscar" type="search" placeholder="Buscar cliente, factura, teléfono o id   /" aria-label="Buscar" autocomplete="off">
+  <span id="pulso" role="status"></span>
+</header>
+<nav aria-label="Vistas"><div id="vistas"></div><h2>Estado</h2><div id="estados"></div><h2>Flujo</h2><div id="flujos"></div><h2>Próximas corridas</h2><div id="crones"></div></nav>
+<main id="lista" tabindex="-1"></main>
+<aside id="detalle" aria-label="Detalle"></aside>
+<script src="/panel.js"></script>
+</body>
+</html>
