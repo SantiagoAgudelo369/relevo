@@ -3,8 +3,7 @@ import unittest
 from relevo import Incierto, Permanente, Reintentar
 from relevo.conectores import Correo, GoHighLevel, HubSpot, Kommo, Telegram, WhatsApp
 from relevo.red import Conexion, ErrorTemporal, Interruptor
-
-from .servidor_falso import ServidorFalso
+from tests.servidor_falso import ServidorFalso
 
 
 class Red(unittest.TestCase):
