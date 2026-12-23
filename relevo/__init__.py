@@ -5,6 +5,6 @@ from .obrero import Obrero
 from .politica import Politica
 from .tiempo import Cron, Horario, Reloj, RelojFalso, duracion
 
-__version__ = "0.3.1"
+__version__ = "0.4.0"
 __all__ = ["Contexto", "Cron", "Horario", "Incierto", "Motor", "NoDeterminista", "NoExiste", "Obrero", "PasoFallido", "Permanente", "Politica", "Reintentar", "Reloj",
            "RelojFalso", "RelevoError", "Respuesta", "TiempoAgotado", "clave_actual", "duracion", "intento_actual"]
