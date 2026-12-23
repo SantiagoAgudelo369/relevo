@@ -1,5 +1,9 @@
 # Cambios
 
+## Sin publicar
+
+- Festivos de Colombia: faltaba el del 9 de julio, que rige desde 2026 (Ley 2578).
+
 ## 0.3.1 (23 de diciembre de 2026)
 
 - Varios procesos pueden estrenar la misma base en el mismo instante. Antes alguno podía morir con «database is locked».
