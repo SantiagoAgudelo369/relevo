@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "relevo"
-version = "0.1.0"
+version = "0.2.0"
 description = "Automatizaciones que duran días y retoman donde iban. Flujos durables en Python y SQLite, sin dependencias."
 readme = "README.md"
 requires-python = ">=3.9"
