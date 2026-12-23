@@ -66,8 +66,8 @@ def de_json(t):
 
 
 class Almacen:
-    def __init__(self, ruta=None):
-        self._temporal = None
+    def __init__(self, ruta=None, seguro=False):
+        self._temporal, self._sincronia = None, "FULL" if seguro else "NORMAL"
         if ruta is None:
             self._temporal = tempfile.TemporaryDirectory(prefix="relevo-")
             ruta = os.path.join(self._temporal.name, "relevo.db")
@@ -88,7 +88,7 @@ class Almacen:
         if c is None:
             c = sqlite3.connect(self.ruta, timeout=30, isolation_level=None, check_same_thread=False)
             c.row_factory = sqlite3.Row
-            for orden in ("busy_timeout=30000", "journal_mode=WAL", "synchronous=NORMAL", "foreign_keys=ON"):
+            for orden in ("busy_timeout=30000", "journal_mode=WAL", f"synchronous={self._sincronia}", "foreign_keys=ON"):
                 c.execute(f"PRAGMA {orden}")
         try:
             yield c
