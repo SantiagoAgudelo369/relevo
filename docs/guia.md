@@ -97,7 +97,14 @@ motor.politica("clientes", horario="lun-vie 8:00-18:00, sab 9:00-13:00", zona="A
                festivos=["2026-12-25"], tope_dia=200, por_minuto=20)
 ```
 
-`festivos` puede ser una lista de fechas o una función que recibe una fecha y dice si es festivo. El paso que no cabe espera su turno y la ejecución queda dormida hasta entonces.
+`festivos` puede ser una lista de fechas o una función que recibe una fecha y dice si es festivo. Los de Colombia ya vienen calculados para cualquier año:
+
+```python
+from relevo.festivos import es_festivo
+motor.politica("clientes", horario="lun-sab 8:00-18:00", festivos=es_festivo)
+```
+
+El paso que no cabe espera su turno y la ejecución queda dormida hasta entonces.
 
 ## Horarios
 
